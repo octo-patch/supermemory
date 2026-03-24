@@ -109,7 +109,10 @@ export default function WelcomePage() {
 			setIsSubmitting(true)
 
 			try {
-				await authClient.updateUser({ displayUsername: name.trim(), username: generateUsername(name.trim()) })
+				await authClient.updateUser({
+					displayUsername: name.trim(),
+					username: generateUsername(name.trim()),
+				})
 
 				const refetchResult = await refetchOrganizations()
 				const refetchData = (
